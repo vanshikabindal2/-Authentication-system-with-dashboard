@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+  <h2>Welcome Back</h2>
+
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+
+  <p id="msg"></p>
+
+  <p class="link">
+    Don't have an account?
+    <a href="signup">Signup</a>
+  </p>
+</div>
+
+<script>
+    async function login(){
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("msg");
+
+  const res = await fetch("http://localhost:5000/api/login",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await res.json();
+
+  if(data.message === "Login successful"){
+    localStorage.setItem("isLoggedIn", true);
+    window.location.href = "dashboard";
+  }else{
+    msg.innerText = data.message;
+  }
+}
+
+</script>
+</body>
+</html>
